@@ -67,18 +67,20 @@ class SafeDiagnosticsIntegrationTests(unittest.TestCase):
         self.assertNotIn('encryptly', report['decrypt_command'].lower())
 
     def test_logs_summary_and_json_redact_known_values(self):
-        output = f'{self.root} fixture-user fixture-host API_KEY=synthetic-secret'
+        output = (f'{self.root} fixture-user fixture-host API_KEY=synthetic-secret '
+                  'Authorization: Bearer synthetic-bearer password=synthetic-password')
         self.assertTrue(self.generate(output))
         report, texts = self.unpack()
         combined = json.dumps(report) + '\n'.join(texts.values())
-        for private in (str(self.root), 'fixture-user', 'fixture-host', 'synthetic-secret'):
+        for private in (str(self.root), 'fixture-user', 'fixture-host', 'synthetic-secret',
+                        'synthetic-bearer', 'synthetic-password'):
             self.assertNotIn(private, combined)
         self.assertEqual(report['modules'][0]['artifact'], 'backend/target/backend')
 
     def test_short_identity_does_not_destroy_ordinary_words(self):
         with patch.object(build.getpass, 'getuser', return_value='me'):
             self.assertEqual(build.redact_diagnostic_text('metadata memory user=me'),
-                             'metadata memory user=<redacted-identity>')
+                             'metadata memory user=<USER>')
 
     def test_windows_case_and_slash_spellings(self):
         # A path's textual spelling can differ from this host's separator/case.
