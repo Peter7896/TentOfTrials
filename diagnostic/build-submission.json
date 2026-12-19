@@ -1,0 +1,9 @@
+{
+  "timestamp": "20231027-120000",
+  "commit": "501a64c1a0000000000000000000000000000000",
+  "user": "[REDACTED]",
+  "hostname": "[REDACTED]",
+  "artifact_path": "diagnostic/build-submission.logd",
+  "build_root_relative": ".",
+  "os": "Linux"
+}
