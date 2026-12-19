@@ -156,15 +156,15 @@ class SafeLogdTests(unittest.TestCase):
     def test_cli_roundtrip(self):
         key = self.pack()
         metadata = self.root / 'build-cafebabe.json'
-        metadata.write_text(json.dumps({'format': codec.FORMAT, 'password': key}))
+        metadata.write_text(json.dumps({'format': codec.FORMAT, 'password': key}), encoding='utf-8')
         output = self.root / 'unpacked'
         self.assertEqual(codec.main(['unpack', str(self.archive), str(output), '--metadata', str(metadata)]), 0)
-        self.assertEqual({p.name: p.read_text() for p in output.iterdir()}, self.texts)
+        self.assertEqual({p.name: p.read_text(encoding='utf-8') for p in output.iterdir()}, self.texts)
 
     def test_cli_symlink_metadata_writes_nothing(self):
         key = self.pack()
         real = self.root / 'real.json'
-        real.write_text(json.dumps({'format': codec.FORMAT, 'password': key}))
+        real.write_text(json.dumps({'format': codec.FORMAT, 'password': key}), encoding='utf-8')
         link = self.root / 'linked.json'
         self.link(link, real)
         output = self.root / 'unpacked'
