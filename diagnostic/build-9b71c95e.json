@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-19T13:53:21.929464+00:00",
+  "commit": "9b71c95e",
+  "source_commit": "9b71c95eb5d844e8873e47c42962464f2761a22c",
+  "source_tree": "de6a14b6a9058bf85eef20232b9922aab52440c3",
+  "source_dirty": false,
+  "format": "safe-logd-v1",
+  "password_semantics": "Random base64url AES-256 key. Publishing this JSON permits decryption and forgery; not an author signature.",
+  "diagnostic_logd": "diagnostic/build-9b71c95e.logd",
+  "diagnostic_logd_error": null,
+  "message_blocker": null,
+  "chunked": false,
+  "chunk_size_bytes": null,
+  "password": "XnAq7HnRrvNMNOBOkywXGpHhCDL647-EWKAiwo6NEYU=",
+  "decrypt_command": "python3 tools/safe_logd.py unpack diagnostic/build-9b71c95e.logd <new-output-dir> --metadata diagnostic/build-9b71c95e.json",
+  "total_modules": 1,
+  "passed": 1,
+  "failed": 0,
+  "modules": [
+    {
+      "name": "compliance",
+      "status": "PASS",
+      "elapsed_seconds": 1.492,
+      "artifact": "compliance/build",
+      "output": "Note: ComplianceAuditor.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.",
+      "output_truncated": false,
+      "output_byte_count": 117,
+      "full_output": "build.log"
+    }
+  ],
+  "pr_note": "Include the encrypted diagnostic logd artifact(s): diagnostic/build-9b71c95e.logd. The encrypted .logd is the required diagnostic content for PR review; this JSON file is metadata. Maintainers may ask you to remove these diagnostic artifacts before merging.",
+  "files": {
+    "build.log": {
+      "bytes": 225,
+      "sha256": "68e6df8318a11ce74a5c9e2e980f1844f31c8c9d904ad1c8850594a9d6e9d664"
+    },
+    "build-summary.txt": {
+      "bytes": 250,
+      "sha256": "608a047de0e494ec95b481729502b32cd859d4856753c4a9daa75e8e49ee9eea"
+    },
+    "system-info.txt": {
+      "bytes": 103,
+      "sha256": "bf7c91954629dcf2fa003be4ccbf089b0d31ad9a9472acaa037ab5a00e58c562"
+    }
+  },
+  "artifact_sha256": {
+    "diagnostic/build-9b71c95e.logd": "6f86a060d8fcd0bc27f642c4ad1d0035ec4d70c6c471a7f7cecb22bce7910596"
+  }
+}

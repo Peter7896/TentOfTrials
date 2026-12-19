@@ -36,6 +36,8 @@ class SafeDiagnosticsIntegrationTests(unittest.TestCase):
             patch.object(build.tempfile, 'gettempdir', return_value=str(self.root.parent / 'fixture-temp')),
             patch.object(build.getpass, 'getuser', return_value='fixture-user'),
             patch.object(build.platform, 'node', return_value='fixture-host'),
+            patch.object(build.platform, 'system', return_value='FixtureOS'),
+            patch.object(build.platform, 'machine', return_value='fixture-arch'),
         ):
             mocked.start()
             self.addCleanup(mocked.stop)
